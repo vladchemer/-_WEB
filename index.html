@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизація - Система шифрування</title>
+    <link rel="stylesheet" href="style.css">
+
+    
+</head>
+<body>
+    <div class="container">
+        <div class="auth-box">
+            <h1>Система шифрування даних</h1>
+            
+            <!-- Форма входу -->
+            <div id="loginForm" class="form-section">
+                <h2>Вхід</h2>
+                <input type="text" id="loginUsername" placeholder="Логін" required>
+                <input type="password" id="loginPassword" placeholder="Пароль" required>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="loginIsAdmin">
+                    Увійти як адміністратор
+                </label>
+                <button onclick="login()">Увійти</button>
+                <p class="switch-form">Немає акаунту? <span onclick="showRegister()">Зареєструватися</span></p>
+            </div>
+
+            <!-- Форма реєстрації -->
+            <div id="registerForm" class="form-section" style="display:none;">
+                <h2>Реєстрація</h2>
+                <input type="text" id="regUsername" placeholder="Логін" required>
+                <input type="password" id="regPassword" placeholder="Пароль" required>
+                <input type="password" id="regConfirmPassword" placeholder="Підтвердіть пароль" required>
+                <button onclick="register()">Зареєструватися</button>
+                <p class="switch-form">Вже є акаунт? <span onclick="showLogin()">Увійти</span></p>
+            </div>
+
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script> 
+</body>
+</html>

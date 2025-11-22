@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель адміністратора</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="admin-panel">
+            <div class="header">
+                <h1>Панель адміністратора</h1>
+                <button onclick="logout()" class="logout-btn">Вийти</button>
+            </div>
+
+            <div class="admin-info">
+                <h2>Список зареєстрованих користувачів</h2>
+                <p>Дані відображаються у дешифрованому вигляді</p>
+            </div>
+
+            <div class="table-container">
+                <table id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Логін</th>
+                            <th>Пароль</th>
+                            <th>Дата реєстрації</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Дані додаються через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="storage-info">
+                <h3>Дані у LocalStorage (зашифровані)</h3>
+                <div id="encryptedData" class="encrypted-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Перевірка доступу
+        window.onload = function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (!currentUser.isAdmin) {
+                alert('Доступ заборонено! Тільки для адміністраторів.');
+                window.location.href = 'index.html';
+                return;
+            }
+            loadUsers();
+            showEncryptedData();
+        };
+
+        function loadUsers() {
+            const encryptedUsers = JSON.parse(localStorage.getItem('users') || '[]');
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+
+            if (encryptedUsers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Користувачів не знайдено</td></tr>';
+                return;
+            }
+
+            encryptedUsers.forEach((user, index) => {
+                const decryptedUsername = decrypt(user.username, ENCRYPTION_KEY);
+                const decryptedPassword = decrypt(user.password, ENCRYPTION_KEY);
+                
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${decryptedUsername}</td>
+                    <td>${decryptedPassword}</td>
+                    <td>${user.registeredAt}</td>
+                `;
+            });
+        }
+
+        function showEncryptedData() {
+            const encryptedUsers = localStorage.getItem('users');
+            document.getElementById('encryptedData').textContent = encryptedUsers || 'Немає даних';
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
